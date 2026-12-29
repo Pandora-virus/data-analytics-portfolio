@@ -1,0 +1,5 @@
+expression CaminhoDados = "C:\dados\dados_marketing.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7fb1310c-12c8-4437-9022-4109d3eeb87a
+
+	annotation PBI_ResultType = Text
+

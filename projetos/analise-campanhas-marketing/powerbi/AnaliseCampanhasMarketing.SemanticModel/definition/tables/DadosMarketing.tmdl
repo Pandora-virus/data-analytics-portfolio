@@ -1,0 +1,458 @@
+table DadosMarketing
+	lineageTag: 7b227b98-057c-4dc6-8c3f-480eccc7fdbd
+
+	measure TotalGasto = SUMX(DadosMarketing, DadosMarketing[Gasto com Alimentos] + DadosMarketing[Gasto com Brinquedos] + DadosMarketing[Gasto com Eletronicos] + DadosMarketing[Gasto com Moveis] + DadosMarketing[Gasto com Utilidades] + DadosMarketing[Gasto com Vestuario])
+		formatString: #,0
+		displayFolder: Gasto
+		lineageTag: 425c51c0-3926-4d48-8f59-fd2db054734b
+
+	measure Clientes = COUNTROWS(DadosMarketing)
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: db3aba38-c21a-4dfa-95f0-00d7ec42c081
+
+	measure 'Salário Médio' = AVERAGE(DadosMarketing[Salario Anual])
+		formatString: #,0
+		displayFolder: Clientes
+		lineageTag: 3ce73ae8-0e7a-4c1d-b948-cf6b0722ef6c
+
+	measure 'Gasto Médio por Cliente' = DIVIDE([TotalGasto], [Clientes])
+		formatString: #,0
+		displayFolder: Gasto
+		lineageTag: 7883ce96-7cd0-4bf1-a2c9-7e54dd984048
+
+	measure 'Compras na Loja' = SUM(DadosMarketing[Numero de Compras na Loja])
+		formatString: #,0
+		displayFolder: Compras
+		lineageTag: b1331e5a-362b-4799-a567-2531ae4e0ab1
+
+	measure 'Compras na Web' = SUM(DadosMarketing[Numero de Compras na Web])
+		formatString: #,0
+		displayFolder: Compras
+		lineageTag: 22a7d5fd-56dd-4180-a743-65c2f6c0257c
+
+	measure 'Compras via Catálogo' = SUM(DadosMarketing[Numero de Compras via Catalogo])
+		formatString: #,0
+		displayFolder: Compras
+		lineageTag: 019285d8-c4ad-430b-bbdb-514340959400
+
+	measure 'Total de Compras' = [Compras na Loja] + [Compras na Web] + [Compras via Catálogo]
+		formatString: #,0
+		displayFolder: Compras
+		lineageTag: a7ae6b18-3f20-4911-ab16-dcb1bd5916a0
+
+	measure 'Compras com Desconto' = SUM(DadosMarketing[Numero de Compras com Desconto])
+		formatString: #,0
+		displayFolder: Compras
+		lineageTag: 2fa72e5c-a6ec-444d-9bab-df30e328d94a
+
+	measure '% Compras com Desconto' = DIVIDE([Compras com Desconto], [Total de Compras])
+		formatString: 0.0%
+		displayFolder: Compras
+		lineageTag: 9b8b7cd6-b38c-4710-acc2-cf62db9b289f
+
+	measure '% Compras na Loja' = DIVIDE([Compras na Loja], [Total de Compras])
+		formatString: 0.0%
+		displayFolder: Compras
+		lineageTag: df9c7932-eed1-4b4b-9f52-fbcac242e993
+
+	measure '% Compras na Web' = DIVIDE([Compras na Web], [Total de Compras])
+		formatString: 0.0%
+		displayFolder: Compras
+		lineageTag: 017259df-ec38-40b2-91dc-d1b46df1e9a5
+
+	measure '% Compras via Catálogo' = DIVIDE([Compras via Catálogo], [Total de Compras])
+		formatString: 0.0%
+		displayFolder: Compras
+		lineageTag: 9c22d847-5058-4c1e-8420-7a2f3664216d
+
+	measure 'Ticket Médio por Compra' = DIVIDE([TotalGasto], [Total de Compras])
+		formatString: #,0.0
+		displayFolder: Gasto
+		lineageTag: 42284814-f088-4bb2-97b2-a4f725a72349
+
+	measure 'Recência Média (dias)' = AVERAGE(DadosMarketing[Dias Desde Ultima Compra])
+		formatString: #,0
+		displayFolder: Gasto
+		lineageTag: 57a9e7e8-5d0b-4862-8d7d-c40ba4775e9f
+
+	measure 'Visitas ao Site por Mês' = AVERAGE(DadosMarketing[Numero Visitas WebSite Mes])
+		formatString: #,0.0
+		displayFolder: Gasto
+		lineageTag: e82ba399-cfe8-490c-8ae0-07ca939521ba
+
+	measure 'Gasto Eletrônicos' = SUM(DadosMarketing[Gasto com Eletronicos])
+		formatString: #,0
+		displayFolder: Gasto por categoria
+		lineageTag: 12c94acf-37ad-491c-912f-714ec62df710
+
+	measure 'Gasto Móveis' = SUM(DadosMarketing[Gasto com Moveis])
+		formatString: #,0
+		displayFolder: Gasto por categoria
+		lineageTag: a607e3f3-3c49-427a-b807-ec0d8bfbd49b
+
+	measure 'Gasto Vestuário' = SUM(DadosMarketing[Gasto com Vestuario])
+		formatString: #,0
+		displayFolder: Gasto por categoria
+		lineageTag: 07e463d3-e397-45b5-8dc8-c3b4c1e33ccb
+
+	measure 'Gasto Utilidades' = SUM(DadosMarketing[Gasto com Utilidades])
+		formatString: #,0
+		displayFolder: Gasto por categoria
+		lineageTag: 26ab61df-ae28-4cc9-9bd2-9ef665900483
+
+	measure 'Gasto Alimentos' = SUM(DadosMarketing[Gasto com Alimentos])
+		formatString: #,0
+		displayFolder: Gasto por categoria
+		lineageTag: 5540be17-17a7-4327-864f-5a27b3a5e9c5
+
+	measure 'Gasto Brinquedos' = SUM(DadosMarketing[Gasto com Brinquedos])
+		formatString: #,0
+		displayFolder: Gasto por categoria
+		lineageTag: 71332c67-8eff-420a-a9b2-940ab9b1d27f
+
+	measure '% Gasto Eletrônicos' = DIVIDE([Gasto Eletrônicos], [TotalGasto])
+		formatString: 0.0%
+		displayFolder: Gasto por categoria
+		lineageTag: 8f00c969-2131-4a73-9af3-b23c2f53a106
+
+	measure '% Gasto Móveis' = DIVIDE([Gasto Móveis], [TotalGasto])
+		formatString: 0.0%
+		displayFolder: Gasto por categoria
+		lineageTag: 2f055d93-51e5-40e7-b942-012e93af247a
+
+	measure Compradores = CALCULATE([Clientes], DadosMarketing[Comprou] = "sim")
+		formatString: #,0
+		displayFolder: Campanhas
+		lineageTag: 1093cc71-4fdc-43f6-9eff-cfbd463a2aae
+
+	measure 'Taxa de Conversão' = DIVIDE([Compradores] + 0, [Clientes])
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: d77190ac-35c7-4c83-8629-fe2da3408714
+
+	measure 'Campanha 1' = DIVIDE(SUM(DadosMarketing[Compra na Campanha 1]), [Clientes])
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: 3ac240d9-5b6b-4a82-8d5c-971673d7d5f7
+
+	measure 'Campanha 2' = DIVIDE(SUM(DadosMarketing[Compra na Campanha 2]), [Clientes])
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: beea2772-0e2f-4077-96cf-e13a2afe2095
+
+	measure 'Campanha 3' = DIVIDE(SUM(DadosMarketing[Compra na Campanha 3]), [Clientes])
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: 73bde688-4237-4f9b-91f9-196cac6f08a0
+
+	measure 'Campanha 4' = DIVIDE(SUM(DadosMarketing[Compra na Campanha 4]), [Clientes])
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: 3fed9311-8898-4975-8e37-d29166d6d15a
+
+	measure 'Campanha 5' = DIVIDE(SUM(DadosMarketing[Compra na Campanha 5]), [Clientes])
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: 7d3bd2ba-c340-4201-8f71-ab5055bc9466
+
+	measure 'Última Campanha' = [Taxa de Conversão]
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: 8a206d5b-db05-42d9-8e5f-56a562728a00
+
+	measure 'Conversão: já aceitou antes' = CALCULATE([Taxa de Conversão], FILTER(DadosMarketing, DadosMarketing[Compra na Campanha 1] + DadosMarketing[Compra na Campanha 2] + DadosMarketing[Compra na Campanha 3] + DadosMarketing[Compra na Campanha 4] + DadosMarketing[Compra na Campanha 5] > 0))
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: 9e29bfcc-6bd4-42d1-8f81-c6b154abcaec
+
+	measure 'Conversão: nunca aceitou' = CALCULATE([Taxa de Conversão], FILTER(DadosMarketing, DadosMarketing[Compra na Campanha 1] + DadosMarketing[Compra na Campanha 2] + DadosMarketing[Compra na Campanha 3] + DadosMarketing[Compra na Campanha 4] + DadosMarketing[Compra na Campanha 5] = 0))
+		formatString: 0.0%
+		displayFolder: Campanhas
+		lineageTag: b3325453-e407-482b-a677-07b739b3178c
+
+	measure 'Salário Médio dos Compradores' = CALCULATE([Salário Médio], DadosMarketing[Comprou] = "sim")
+		formatString: #,0
+		displayFolder: Campanhas
+		lineageTag: d98c8dc1-990c-4d4d-8bfa-95d9f1e9acb3
+
+	measure 'Gasto Médio dos Compradores' = CALCULATE([Gasto Médio por Cliente], DadosMarketing[Comprou] = "sim")
+		formatString: #,0
+		displayFolder: Campanhas
+		lineageTag: d4f3700f-b403-45d0-b864-d92f8c890a32
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: cd08a395-173d-443d-a464-0f0eb511b1f5
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ano Nascimento'
+		dataType: int64
+		formatString: 0
+		lineageTag: 24a4b6d2-e9ff-4a40-bd8b-33cba47840e0
+		summarizeBy: sum
+		sourceColumn: Ano Nascimento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Escolaridade
+		dataType: string
+		lineageTag: e68961b9-53d3-41c6-829c-d4dcf8b99e06
+		summarizeBy: none
+		sourceColumn: Escolaridade
+		sortByColumn: 'Ordem Escolaridade'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Estado Civil'
+		dataType: string
+		lineageTag: d90710b0-1f99-4c81-b9e4-83546daf6bb4
+		summarizeBy: none
+		sourceColumn: Estado Civil
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Salario Anual'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5746fc53-051b-45f5-a7f2-8c983e1c885d
+		summarizeBy: sum
+		sourceColumn: Salario Anual
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Filhos em Casa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1670498f-90be-4036-be91-fde1736ba014
+		summarizeBy: sum
+		sourceColumn: Filhos em Casa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Adolescentes em Casa'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5f09642c-980a-43ed-b101-40af40cc401f
+		summarizeBy: sum
+		sourceColumn: Adolescentes em Casa
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Cadastro'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 90b1143d-9349-47f3-a5c8-50a221784a3c
+		summarizeBy: none
+		sourceColumn: Data Cadastro
+
+		variation Variação
+			isDefault
+			relationship: e0008eaf-2ce3-4c65-ab4c-d678c0db1ae6
+			defaultHierarchy: LocalDateTable_dac7ddd0-a399-4e29-9ffe-c62434c2238b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Dias Desde Ultima Compra'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82223b99-1e9a-407a-abd1-00a7e42d1ee0
+		summarizeBy: sum
+		sourceColumn: Dias Desde Ultima Compra
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto com Eletronicos'
+		dataType: int64
+		formatString: 0
+		lineageTag: 46f8efc8-dbcb-4ecd-8540-8c01fb30f5b7
+		summarizeBy: sum
+		sourceColumn: Gasto com Eletronicos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto com Brinquedos'
+		dataType: int64
+		formatString: 0
+		lineageTag: b94b2b7b-30b7-495c-ae9c-f081b616b66e
+		summarizeBy: sum
+		sourceColumn: Gasto com Brinquedos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto com Moveis'
+		dataType: int64
+		formatString: 0
+		lineageTag: ba89ae60-77c0-4d5f-9764-6274de0e8de5
+		summarizeBy: sum
+		sourceColumn: Gasto com Moveis
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto com Utilidades'
+		dataType: int64
+		formatString: 0
+		lineageTag: 31c74b91-731f-4bc1-b31f-f38dc1eab45b
+		summarizeBy: sum
+		sourceColumn: Gasto com Utilidades
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto com Alimentos'
+		dataType: int64
+		formatString: 0
+		lineageTag: ef4075fd-bd67-4470-9020-385403c19e59
+		summarizeBy: sum
+		sourceColumn: Gasto com Alimentos
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gasto com Vestuario'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e66aa9b-9147-498b-b8dc-38563cf1bdf1
+		summarizeBy: sum
+		sourceColumn: Gasto com Vestuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero de Compras com Desconto'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0dde37aa-753c-4b5b-814b-b2bd7a830bf3
+		summarizeBy: sum
+		sourceColumn: Numero de Compras com Desconto
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero de Compras na Web'
+		dataType: int64
+		formatString: 0
+		lineageTag: 80adc394-0127-4965-bb7f-0d40dc610693
+		summarizeBy: sum
+		sourceColumn: Numero de Compras na Web
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero de Compras via Catalogo'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a5562ad-a949-419d-b460-8f424ef1bd36
+		summarizeBy: sum
+		sourceColumn: Numero de Compras via Catalogo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Numero de Compras na Loja'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e8da88a-4a3e-4e60-aa46-9d16aac7b60a
+		summarizeBy: sum
+		sourceColumn: Numero de Compras na Loja
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column 'Numero Visitas WebSite Mes'
+		dataType: int64
+		formatString: 0
+		lineageTag: fba99afb-6fb6-4809-81c6-7712eb1ed8d5
+		summarizeBy: sum
+		sourceColumn: Numero Visitas WebSite Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compra na Campanha 1'
+		dataType: int64
+		formatString: 0
+		lineageTag: 27b57f98-a9bf-4e02-9ec2-6f8baf6ba85f
+		summarizeBy: sum
+		sourceColumn: Compra na Campanha 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compra na Campanha 2'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6893ea5c-e4d8-4cd6-a426-5f8c0194bbb2
+		summarizeBy: sum
+		sourceColumn: Compra na Campanha 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compra na Campanha 3'
+		dataType: int64
+		formatString: 0
+		lineageTag: 90eb59ae-9db6-4269-a2d9-917eae5872ea
+		summarizeBy: sum
+		sourceColumn: Compra na Campanha 3
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compra na Campanha 4'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6847fa4b-a09e-4d94-abb8-37c6fcc5de04
+		summarizeBy: sum
+		sourceColumn: Compra na Campanha 4
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compra na Campanha 5'
+		dataType: int64
+		formatString: 0
+		lineageTag: aedbd2c2-9dd3-47d8-919a-44a3376f2124
+		summarizeBy: sum
+		sourceColumn: Compra na Campanha 5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comprou
+		dataType: string
+		lineageTag: ef69b578-68f2-4ffa-9d36-cb4befe70d39
+		summarizeBy: none
+		sourceColumn: Comprou
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pais
+		dataType: string
+		lineageTag: 47059f3c-4090-4dc9-b148-1ce0e4a4ea57
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordem Escolaridade'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c6dfa11d-771c-477c-83ca-093d566b115f
+		summarizeBy: none
+		sourceColumn: Ordem Escolaridade
+
+	partition DadosMarketing = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents(CaminhoDados), [Delimiter = ";", Columns = 27, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"ID", Int64.Type}, {"Ano Nascimento", Int64.Type}, {"Escolaridade", type text}, {"Estado Civil", type text}, {"Salario Anual", Int64.Type}, {"Filhos em Casa", Int64.Type}, {"Adolescentes em Casa", Int64.Type}, {"Data Cadastro", type date}, {"Dias Desde Ultima Compra", Int64.Type}, {"Gasto com Eletronicos", Int64.Type}, {"Gasto com Brinquedos", Int64.Type}, {"Gasto com Moveis", Int64.Type}, {"Gasto com Utilidades", Int64.Type}, {"Gasto com Alimentos", Int64.Type}, {"Gasto com Vestuario", Int64.Type}, {"Numero de Compras com Desconto", Int64.Type}, {"Numero de Compras na Web", Int64.Type}, {"Numero de Compras via Catalogo", Int64.Type}, {"Numero de Compras na Loja", Int64.Type}, {"Numero Visitas WebSite Mes", Int64.Type}, {"Compra na Campanha 1", Int64.Type}, {"Compra na Campanha 2", Int64.Type}, {"Compra na Campanha 3", Int64.Type}, {"Compra na Campanha 4", Int64.Type}, {"Compra na Campanha 5", Int64.Type}, {"Comprou", Int64.Type}, {"Pais", type text}}),
+				  #"Linhas classificadas" = Table.Sort(#"Tipo de coluna alterado", {{"Salario Anual", Order.Descending}}),
+				  #"Linhas superiores removidas" = Table.Skip(#"Linhas classificadas", 1),
+				  #"Tipo de coluna alterado 1" = Table.TransformColumnTypes(#"Linhas superiores removidas", {{"Comprou", type text}}),
+				  #"Valor substituído" = Table.ReplaceValue(#"Tipo de coluna alterado 1", "1", "sim", Replacer.ReplaceText, {"Comprou"}),
+				  #"Valor substituído 1" = Table.ReplaceValue(#"Valor substituído", "0", "não", Replacer.ReplaceText, {"Comprou"}),
+				  #"Ordem Escolaridade adicionada" = Table.AddColumn(#"Valor substituído 1", "Ordem Escolaridade", each if [Escolaridade] = "Primeiro Grau" then 1 else if [Escolaridade] = "Segundo Grau" then 2 else if [Escolaridade] = "Curso Superior" then 3 else if [Escolaridade] = "Mestrado" then 4 else if [Escolaridade] = "Doutorado" then 5 else 9, Int64.Type)
+				in
+				  #"Ordem Escolaridade adicionada"
+
+	annotation PBI_ResultType = Table
+

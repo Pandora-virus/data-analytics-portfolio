@@ -1,0 +1,19 @@
+[project]
+name = "portfolio-dados"
+version = "0.1.0"
+description = "Projetos de análise de dados e BI para portfólio"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=2.0.1",
+    "matplotlib>=3.11.2",
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pandera>=0.37.1",
+    "pyarrow>=27.0.0",
+    "scipy>=1.18.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

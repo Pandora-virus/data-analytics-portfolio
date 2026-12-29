@@ -1,0 +1,21 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["CaminhoDados","DadosMarketing"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DadosMarketing
+ref table DateTableTemplate_0f741115-2780-439d-bb82-bb7f6eabe8b3
+ref table LocalDateTable_dac7ddd0-a399-4e29-9ffe-c62434c2238b
+
+ref cultureInfo pt-BR
+

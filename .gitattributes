@@ -1,0 +1,12 @@
+# Quebra de linha LF no repositório (o projeto também é usado no WSL/Linux)
+* text=auto eol=lf
+
+# Binários
+*.png binary
+*.jpg binary
+*.xlsx binary
+*.parquet binary
+*.pbix binary
+*.abf binary
+*.mp4 binary
+*.gif binary

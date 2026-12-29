@@ -1,0 +1,5 @@
+relationship e0008eaf-2ce3-4c65-ab4c-d678c0db1ae6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DadosMarketing.'Data Cadastro'
+	toColumn: LocalDateTable_dac7ddd0-a399-4e29-9ffe-c62434c2238b.Date
+
